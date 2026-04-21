@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Francisco Javier Martínez Rivera | Portafolio Profesional</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-base: #000000;
+            --card-glass: rgba(15, 15, 20, 0.6);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #FFFFFF;
+            --text-dim: #A0A0A0;
+            --accent-blue: #007CF0;
+            --star-gold: #FFD700;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-base); color: var(--text-primary); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+        #galaxia-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; }
+
+        .cv-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .bento-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .span-3 { grid-column: span 3; }
+        .span-2 { grid-column: span 2; }
+        .row-2 { grid-row: span 2; }
+
+        /* Tipografía */
+        .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-blue); font-weight: 800; margin-bottom: 10px; }
+        h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.1; margin-bottom: 15px; }
+        h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; margin-bottom: 15px; color: white; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px; }
+        h3 { font-size: 1rem; color: white; margin-bottom: 8px; margin-top: 5px; }
+        p { font-size: 0.95rem; color: var(--text-dim); margin-bottom: 10px; line-height: 1.6; }
+        ul { list-style: none; margin-bottom: 15px; }
+        ul li { font-size: 0.9rem; color: var(--text-dim); margin-bottom: 8px; padding-left: 15px; position: relative; }
+        ul li::before { content: "•"; position: absolute; left: 0; color: var(--accent-blue); }
+
+        /* Estrellas */
+        .skill-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 12px; }
+        .stars { color: var(--star-gold); font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* Testimonios */
+        .t-input { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--card-border); padding: 12px; border-radius: 12px; color: white; margin-bottom: 10px; font-size: 0.9rem; outline: none; }
+        .btn-t { background: var(--accent-blue); color: white; border: none; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 700; width: 100%; transition: 0.3s; }
+        .t-display { margin-top: 15px; max-height: 250px; overflow-y: auto; }
+        .t-card { background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px; margin-bottom: 10px; border-left: 4px solid var(--accent-blue); }
+
+        /* Botones Contacto */
+        .btn-group { display: flex; gap: 12px; margin-top: 15px; flex-wrap: wrap; }
+        .btn { flex: 1; padding: 16px; border-radius: 50px; text-align: center; text-decoration: none; font-weight: 800; font-family: 'Space Grotesk', sans-serif; transition: 0.3s; font-size: 0.9rem; min-width: 180px; }
+        .btn-ws { background: linear-gradient(45deg, #004a99, #007CF0); color: white; border: 1px solid rgba(255,255,255,0.1); }
+        .btn-mail { background: white; color: black; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 124, 240, 0.4); }
+
+        @media (max-width: 850px) {
+            .cv-wrapper { grid-template-columns: 1fr; }
+            .span-3, .span-2, .row-2 { grid-column: span 1; grid-row: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="galaxia-canvas"></canvas>
+
+    <main class="cv-wrapper">
+        
+        <section class="bento-card span-3">
+            <span class="tag">Francisco Javier Martínez Rivera</span>
+            <h1>INGENIERO EN GESTION EMPRESARIAL</h1>
+            <p>Formandome en el Tecnológico Nacional de México, campus Cd. Acuña. Me caracterizo por ser una persona responsable, comprometida y orientada a resultados, con habilidades sólidas en pensamiento crítico y resolución de problemas. Cuento con conocimientos en herramientas tecnológicas y desarrollo de soluciones digitales, lo que me permite adaptarme a distintos entornos laborales y aportar valor mediante la optimización de procesos y el uso eficiente de la tecnología.</p>
+        </section>
+
+        <section class="bento-card span-1 row-2">
+            <span class="tag">Habilidades</span>
+            <h2>Dominio Técnico</h2>
+            <div class="skill-item"><span>Python</span> <span class="stars">★★★★★</span></div>
+            <div class="skill-item"><span>HTML / CSS</span> <span class="stars">★★★★★</span></div>
+            <div class="skill-item"><span>JavaScript</span> <span class="stars">★★★★☆</span></div>
+            <div class="skill-item"><span>Excel / Word</span> <span class="stars">★★★★★</span></div>
+            <div class="skill-item"><span>PowerPoint</span> <span class="stars">★★★★★</span></div>
+            <div class="skill-item"><span>Canva</span> <span class="stars">★★★★★</span></div>
+            <div class="skill-item"><span>Inteligencia Artificial</span> <span class="stars">★★★★★</span></div>
+            <div class="skill-item"><span>Pensamiento Crítico</span> <span class="stars">★★★★★</span></div>
+            <div class="skill-item"><span>Gestión de Tareas</span> <span class="stars">★★★★★</span></div>
+        </section>
+
+        <section class="bento-card span-2">
+            <span class="tag">Trayectoria</span>
+            <h2>Experiencia</h2>
+            <ul>
+                <li>Desarrollo de proyectos de programación utilizando Python, HTML, JavaScript y CSS.</li>
+                <li>Participación en la creación de juegos y sistemas interactivos.</li>
+                <li>Experiencia en gestión de trámites relacionados con propiedades y procesos de compra-venta.</li>
+                <li>Manejo de herramientas ofimáticas para análisis de información y presentación de resultados.</li>
+                <li>Uso de plataformas digitales y herramientas de diseño para la creación de contenido visual.</li>
+            </ul>
+        </section>
+
+        <section class="bento-card span-2">
+            <span class="tag">Portfolio</span>
+            <h2>Proyectos Destacados</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div>
+                    <h3>Software Administrativo</h3>
+                    <p>Desarrollo de un software de contabilidad con funciones de recursos humanos, orientado a la gestión administrativa.</p>
+                </div>
+                <div>
+                    <h3>Simulación en Roblox</h3>
+                    <p>Creación de un entorno digital basado en Nuevo Laredo, Tamaulipas, enfocado en simulación y desarrollo de sistemas.</p>
+                </div>
+                <div>
+                    <h3>Bots de Discord</h3>
+                    <p>Creación de bots con funciones administrativas para servidores de roleplay, mejorando la gestión de comunidades.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bento-card span-1">
+            <span class="tag">Educación</span>
+            <h2>Formación Académica</h2>
+            <p><strong>Instituto Tecnológico de Ciudad Acuña</strong><br>Ingeniería en Gestión Empresarial</p>
+            <h2 style="margin-top:15px;">Cursos Complementarios</h2>
+            <p>• Resolución de problemas empresariales<br>• Pensamiento crítico<br>• Técnicas de resolución de problemas</p>
+        </section>
+
+        <section class="bento-card span-2">
+            <span class="tag">Feedback</span>
+            <h2>Testimonios de Clientes</h2>
+            <div class="t-form">
+                <input type="text" id="tName" class="t-input" placeholder="Nombre o Empresa">
+                <textarea id="tMsg" class="t-input" style="height: 60px;" placeholder="¿Cómo fue tu experiencia trabajando conmigo?"></textarea>
+                <button onclick="addT()" class="btn-t">Publicar Testimonio</button>
+            </div>
+            <div id="tList" class="t-display"></div>
+        </section>
+
+        <section class="bento-card span-3" style="text-align: center; padding: 40px;">
+            <h2 style="font-size: 2rem; border: none;">¿Hablamos?</h2>
+            <p>¿Tienes algún proyecto en mente? Contáctame y hagámoslo realidad.</p>
+            <div class="btn-group" style="justify-content: center;">
+                <a href="https://wa.me/528140440174" class="btn btn-ws">WhatsApp Directo</a>
+                <a href="mailto:franciscojaviermartienzrivera@gmail.com" class="btn btn-mail">Enviar Correo</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 4000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('galaxia-canvas'), alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const starGeo = new THREE.BufferGeometry();
+        const starCount = 40000;
+        const pos = new Float32Array(starCount * 3);
+        for(let i=0; i<starCount*3; i++) pos[i] = (Math.random() - 0.5) * 3000;
+        starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const starMat = new THREE.PointsMaterial({ color: 0x007CF0, size: 2, transparent: true, blending: THREE.AdditiveBlending });
+        const stars = new THREE.Points(starGeo, starMat);
+        scene.add(stars);
+        camera.position.z = 900;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            stars.rotation.y += 0.0006;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        function addT() {
+            const name = document.getElementById('tName').value;
+            const msg = document.getElementById('tMsg').value;
+            if(!name || !msg) return;
+            let list = JSON.parse(localStorage.getItem('testimonios_final') || '[]');
+            list.unshift({ name, msg });
+            localStorage.setItem('testimonios_final', JSON.stringify(list));
+            document.getElementById('tName').value = ''; document.getElementById('tMsg').value = '';
+            renderT();
+        }
+
+        function renderT() {
+            const div = document.getElementById('tList');
+            const list = JSON.parse(localStorage.getItem('testimonios_final') || '[]');
+            div.innerHTML = list.map(t => `<div class="t-card"><b>${t.name}</b><p>"${t.msg}"</p></div>`).join('');
+        }
+        window.onload = renderT;
+        window.onresize = () => { renderer.setSize(window.innerWidth, window.innerHeight); camera.aspect = window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); };
+    </script>
+</body>
+</html>
